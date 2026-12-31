@@ -129,6 +129,10 @@ local function sellVehicleWait(price)
 end
 
 local function SellData(data, model)
+    local price = math.tointeger(tonumber(data.price))
+    if not price or price < 1 or price > Config.MaxListingPrice then
+        return QBCore.Functions.Notify(Lang:t('error.invalid_price'), 'error', 3500)
+    end
     QBCore.Functions.TriggerCallback('qb-vehiclesales:server:CheckModelName', function(DataReturning)
         local vehicleData = {}
         vehicleData.ent = GetVehiclePedIsUsing(PlayerPedId())
@@ -136,8 +140,8 @@ local function SellData(data, model)
         vehicleData.plate = model
         vehicleData.mods = QBCore.Functions.GetVehicleProperties(vehicleData.ent)
         vehicleData.desc = data.desc
-        TriggerServerEvent('qb-occasions:server:sellVehicle', data.price, vehicleData)
-        sellVehicleWait(data.price)
+        TriggerServerEvent('qb-occasions:server:sellVehicle', price, vehicleData)
+        sellVehicleWait(price)
     end, model)
 end
 

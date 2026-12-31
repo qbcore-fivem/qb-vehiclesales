@@ -7,6 +7,7 @@ local Translations = {
         no_space_on_lot = 'There is not space for your car on the lot!',
         not_in_veh = 'You are not in a vehicle!',
         not_for_sale = 'This vehicle is NOT for sale!',
+        invalid_price = 'The price has to be a whole number above 0',
     },
     menu = {
         view_contract = 'View Contract',
