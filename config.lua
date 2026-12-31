@@ -1,6 +1,7 @@
 Config = Config or {}
 
 Config.UseTarget = GetConvar('UseTarget', 'false') == 'true'
+Config.MaxListingPrice = 2147483647
 
 Config.Zones = {
     ['SandyOccasions'] = {

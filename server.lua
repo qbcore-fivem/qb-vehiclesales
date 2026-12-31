@@ -71,6 +71,10 @@ end)
 RegisterNetEvent('qb-occasions:server:sellVehicle', function(vehiclePrice, vehicleData)
     local src = source
     local Player = exports['qb-core']:GetPlayer(src)
+    vehiclePrice = math.tointeger(tonumber(vehiclePrice))
+    if not vehiclePrice or vehiclePrice < 1 or vehiclePrice > Config.MaxListingPrice then
+        return TriggerClientEvent('QBCore:Notify', src, Lang:t('error.invalid_price'), 'error', 3500)
+    end
     local ownsVehicle = MySQL.query.await('DELETE FROM player_vehicles WHERE plate = ? AND citizenid = ? and vehicle = ?', { vehicleData.plate, Player.PlayerData.citizenid, vehicleData.model })
     if ownsVehicle.affectedRows > 0 then
         MySQL.insert('INSERT INTO occasion_vehicles (seller, price, description, plate, model, mods, occasionid) VALUES (?, ?, ?, ?, ?, ?, ?)', { Player.PlayerData.citizenid, vehiclePrice, vehicleData.desc, vehicleData.plate, vehicleData.model, json.encode(vehicleData.mods), generateOID() })
